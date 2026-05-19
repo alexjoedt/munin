@@ -1,0 +1,8 @@
+github.com/alexjoedt/backoff v1.0.0 h1:kZ4nuUStfNa3Wj2qcU1VYbLW8DkEP0njuOSwpCP9Wko=
+github.com/alexjoedt/backoff v1.0.0/go.mod h1:87u2ptvPiljOZby4B2yRY0dyBCjunntfO1xHpee+BQQ=
+github.com/alexjoedt/log v1.6.0 h1:StZmLtJW0yBnlvDTUEMyZTnuNHAAcngTPIMQ0KgYuNc=
+github.com/alexjoedt/log v1.6.0/go.mod h1:rnIFvWNn/tn7Gu8UkAmq8XNF8nGYNDziFJ+Xa6fWYu4=
+github.com/rs/xid v1.6.0 h1:fV591PaemRlL6JfRxGDEPl69wICngIQ3shQtzfy2gxU=
+github.com/rs/xid v1.6.0/go.mod h1:7XoLgs4eV+QndskICGsho+ADou8ySMSjJKDIan90Nz0=
+golang.org/x/sync v0.20.0 h1:e0PTpb7pjO8GAtTs2dQ6jYa5BWYlMuX047Dco/pItO4=
+golang.org/x/sync v0.20.0/go.mod h1:9xrNwdLfx4jkKbNva9FpL6vEN7evnE43NNNJQ2LF3+0=
