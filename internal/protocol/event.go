@@ -99,12 +99,6 @@ func (e *PublishEvent) Message() (*Message, error) {
 	return NewMessage(TypePublish, data), nil
 }
 
-type FetchEvent struct {
-	Event
-
-	// TODO
-}
-
 type AckEvent struct {
 	Event
 

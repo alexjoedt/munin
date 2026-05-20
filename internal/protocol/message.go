@@ -76,7 +76,7 @@ const (
 	TypeHandshake
 	TypeHeartbeat
 	TypePublish
-	TypeFetch
+	TypeSubscribe
 	TypeAck
 )
 
@@ -88,8 +88,8 @@ func (t Type) String() string {
 		return "Heartbeat"
 	case TypePublish:
 		return "Publish"
-	case TypeFetch:
-		return "Fetch"
+	case TypeSubscribe:
+		return "Subscribe"
 	case TypeAck:
 		return "Ack"
 	default:
