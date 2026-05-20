@@ -12,7 +12,7 @@ import (
 
 const (
 	logLocation  = "./test"
-	maxBytes     = 64 * 1024
+	maxBytes     = 256 * 1024
 	syncInterval = 30 * time.Second
 )
 
