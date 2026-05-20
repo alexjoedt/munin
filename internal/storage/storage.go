@@ -26,24 +26,27 @@ type AppendLog struct {
 	f       *os.File
 	written int
 
-	syncC chan struct{}
+	syncC    chan struct{}
+	cancelFn context.CancelFunc
+	done     chan struct{}
 }
 
 func NewAppendLog(topic string /*TODO: option funcs */) (*AppendLog, error) {
 	al := AppendLog{
 		topic: topic,
 		syncC: make(chan struct{}, 1),
+		done:  make(chan struct{}),
 	}
 	fp := filepath.Join(logLocation, topic, fmt.Sprintf("%d.log", al.logIndex))
 
-	f, err := os.OpenFile(fp, os.O_APPEND|os.O_CREATE, 0600)
+	f, err := os.OpenFile(fp, os.O_APPEND|os.O_CREATE|os.O_RDWR, 0600)
 	if err != nil {
 		return nil, fmt.Errorf("open file: %w", err)
 	}
 	al.f = f
 
-	ctx, _ := context.WithCancel(context.Background())
-	// TODO: check if we need to use cancel later
+	ctx, cancel := context.WithCancel(context.Background())
+	al.cancelFn = cancel
 	go al.syncWorker(ctx, al.syncC)
 	return &al, nil
 }
@@ -71,6 +74,23 @@ func (al *AppendLog) Write(b []byte) (int, error) {
 	return n, err
 }
 
+func (al *AppendLog) Close() error {
+	al.cancelFn()
+	<-al.done
+
+	al.mu.Lock()
+	defer al.mu.Unlock()
+	err := fdatasync(al.f.Fd())
+	if err != nil {
+		return err
+	}
+	err = al.f.Close()
+	if err != nil {
+		return fmt.Errorf("append log: %w", err)
+	}
+	return nil
+}
+
 func (al *AppendLog) sync() error {
 	al.mu.Lock()
 	defer al.mu.Unlock()
@@ -90,6 +110,7 @@ func fdatasync(fd uintptr) error {
 func (al *AppendLog) syncWorker(ctx context.Context, syncC <-chan struct{}) {
 	ticker := time.NewTicker(syncInterval)
 	defer ticker.Stop()
+	defer close(al.done)
 
 	for {
 		select {
